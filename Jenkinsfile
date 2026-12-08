@@ -3,11 +3,7 @@ pipeline {
     agent any
 
     parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['dev', 'stg', 'prod'],
-            description: 'Select environment'
-        )
+
     }
 
     stages {
