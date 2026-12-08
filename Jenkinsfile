@@ -13,7 +13,7 @@ pipeline {
                         passwordVariable: 'AWS_SECRET_ACCESS_KEY'
                     )
                 ]) {
-                    sh 'terraform init'
+                    sh 'terraform init -input=false'
                 }
             }
         }
@@ -36,7 +36,8 @@ pipeline {
                     )
                 ]) {
                     sh """
-                        terraform plan -var-file=${params.ENVIRONMENT}.tfvars
+                        terraform plan -input=false \
+                        -var-file=${params.ENVIRONMENT}.tfvars
                     """
                 }
             }
@@ -61,7 +62,7 @@ pipeline {
                     )
                 ]) {
                     sh """
-                        terraform apply -auto-approve \
+                        terraform apply -input=false -auto-approve \
                         -var-file=${params.ENVIRONMENT}.tfvars
                     """
                 }
